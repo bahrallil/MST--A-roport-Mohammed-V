@@ -1,30 +1,23 @@
-"""Algorithme de Prim pour un arbre couvrant de poids minimal.
+def prim(g, dep, n):
+    v = [dep]
 
-FICHIER PROVISOIRE, à remplacer par votre propre prim.py (voir README.md).
-"""
+    while len(v) < n:
+        minimum = float('inf')
+        sommet = None
 
+        for i in range(len(g)):
 
-def prim(graph, start):
-    visited = [start]
-    mst = []
-    total_cost = 0
+            if g[i][2] < minimum and g[i][0] not in v and g[i][1] in v:
+                minimum = g[i][2]
+                sommet = g[i][0]
 
-    while len(visited) < len(graph):
-        min_weight = float("inf")
-        min_edge = None
+            elif g[i][2] < minimum and g[i][1] not in v and g[i][0] in v:
+                minimum = g[i][2]
+                sommet = g[i][1]
 
-        for u in visited:
-            for v, weight in graph[u]:
-                if v not in visited and weight < min_weight:
-                    min_weight = weight
-                    min_edge = (u, v, weight)
-
-        if min_edge is None:
+        if sommet is None:
             break
 
-        u, v, weight = min_edge
-        visited.append(v)
-        mst.append(min_edge)
-        total_cost += weight
+        v.append(sommet)
 
-    return mst, total_cost
+    return v
