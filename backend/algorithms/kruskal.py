@@ -1,9 +1,3 @@
-"""Algorithme de Kruskal pour un arbre couvrant de poids minimal, avec Union-Find.
-
-FICHIER PROVISOIRE, à remplacer par votre propre kruskal.py (voir README.md).
-"""
-
-
 def find(parent, i):
     if parent[i] != i:
         parent[i] = find(parent, parent[i])
