@@ -1,0 +1,1070 @@
+{
+ "airport": {
+  "title": "Aéroport Mohammed V",
+  "note": "Huit installations conceptuelles et quatorze câbles possibles. Tous les coûts sont inventés.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -420,
+    "y": 200
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 120,
+    "y": -50
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 60,
+    "y": 560
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -700,
+    "y": 850
+   },
+   {
+    "id": "R",
+    "label": "Centre radar",
+    "x": 300,
+    "y": -640
+   },
+   {
+    "id": "D",
+    "label": "Centre de données",
+    "x": 1080,
+    "y": 820
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 700,
+    "y": 300
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1100,
+    "y": 250
+   }
+  ],
+  "edges": [
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 11
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "OD",
+    "u": "O",
+    "v": "D",
+    "w": 14
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 4
+   },
+   {
+    "id": "RM",
+    "u": "R",
+    "v": "M",
+    "w": 15
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 2
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 9
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "CR",
+    "u": "C",
+    "v": "R",
+    "w": 12
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 8
+   },
+   {
+    "id": "FD",
+    "u": "F",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 10
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 7
+   },
+   {
+    "id": "RF",
+    "u": "R",
+    "v": "F",
+    "w": 13
+   }
+  ]
+ },
+ "ties": {
+  "title": "Coûts égaux",
+  "note": "Plusieurs câbles ont le même coût. Ce graphe a donc 12 arbres couvrants de poids minimal différents, et les deux algorithmes n’en choisissent pas le même.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -520,
+    "y": 120
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 120,
+    "y": -330
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 100,
+    "y": 330
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -420,
+    "y": 820
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 900,
+    "y": 40
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1200,
+    "y": 420
+   }
+  ],
+  "edges": [
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 5
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 4
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 4
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 4
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 5
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 7
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 3
+   }
+  ]
+ },
+ "split": {
+  "title": "Graphe non connexe",
+  "note": "Aucun câble ne relie les deux moitiés, donc il n’existe pas d’arbre couvrant. Observez comment chaque algorithme s’en aperçoit.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -700,
+    "y": 120
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": -160,
+    "y": -260
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": -120,
+    "y": 420
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -1000,
+    "y": 760
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 760,
+    "y": 60
+   },
+   {
+    "id": "D",
+    "label": "Centre de données",
+    "x": 1150,
+    "y": 620
+   },
+   {
+    "id": "R",
+    "label": "Centre radar",
+    "x": 900,
+    "y": -560
+   }
+  ],
+  "edges": [
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 2
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 4
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 7
+   },
+   {
+    "id": "FD",
+    "u": "F",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "FR",
+    "u": "F",
+    "v": "R",
+    "w": 4
+   },
+   {
+    "id": "DR",
+    "u": "D",
+    "v": "R",
+    "w": 9
+   }
+  ]
+ },
+ "warmup": {
+  "title": "Cinq sommets",
+  "note": "Un petit graphe pour découvrir les algorithmes.",
+  "vertices": [
+   {
+    "id": "A",
+    "label": "A",
+    "x": -1000,
+    "y": 200
+   },
+   {
+    "id": "B",
+    "label": "B",
+    "x": -250,
+    "y": 700
+   },
+   {
+    "id": "C",
+    "label": "C",
+    "x": -250,
+    "y": -350
+   },
+   {
+    "id": "D",
+    "label": "D",
+    "x": 550,
+    "y": 250
+   },
+   {
+    "id": "E",
+    "label": "E",
+    "x": 1200,
+    "y": -250
+   }
+  ],
+  "edges": [
+   {
+    "id": "AB",
+    "u": "A",
+    "v": "B",
+    "w": 1
+   },
+   {
+    "id": "CE",
+    "u": "C",
+    "v": "E",
+    "w": 7
+   },
+   {
+    "id": "BC",
+    "u": "B",
+    "v": "C",
+    "w": 2
+   },
+   {
+    "id": "BD",
+    "u": "B",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "AC",
+    "u": "A",
+    "v": "C",
+    "w": 3
+   },
+   {
+    "id": "DE",
+    "u": "D",
+    "v": "E",
+    "w": 6
+   },
+   {
+    "id": "CD",
+    "u": "C",
+    "v": "D",
+    "w": 4
+   }
+  ]
+ },
+ "pointers": {
+  "title": "Compression de chemin",
+  "note": "Un petit graphe dans lequel Union-Find raccourcit un chemin de pointeurs.",
+  "vertices": [
+   {
+    "id": "A",
+    "label": "A",
+    "x": -700,
+    "y": 400
+   },
+   {
+    "id": "B",
+    "label": "B",
+    "x": -700,
+    "y": -300
+   },
+   {
+    "id": "C",
+    "label": "C",
+    "x": 100,
+    "y": 450
+   },
+   {
+    "id": "D",
+    "label": "D",
+    "x": 0,
+    "y": -350
+   },
+   {
+    "id": "E",
+    "label": "E",
+    "x": 720,
+    "y": 250
+   },
+   {
+    "id": "F",
+    "label": "F",
+    "x": 980,
+    "y": -380
+   }
+  ],
+  "edges": [
+   {
+    "id": "AB",
+    "u": "A",
+    "v": "B",
+    "w": 1
+   },
+   {
+    "id": "CD",
+    "u": "C",
+    "v": "D",
+    "w": 2
+   },
+   {
+    "id": "BD",
+    "u": "B",
+    "v": "D",
+    "w": 3
+   },
+   {
+    "id": "AD",
+    "u": "A",
+    "v": "D",
+    "w": 4
+   },
+   {
+    "id": "DE",
+    "u": "D",
+    "v": "E",
+    "w": 5
+   },
+   {
+    "id": "CE",
+    "u": "C",
+    "v": "E",
+    "w": 6
+   },
+   {
+    "id": "EF",
+    "u": "E",
+    "v": "F",
+    "w": 7
+   }
+  ]
+ },
+ "dense": {
+  "title": "Graphe complet",
+  "note": "Six installations, avec un câble possible entre chaque paire : 15 arêtes et 1 296 arbres couvrants.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -600,
+    "y": 760
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 600,
+    "y": 760
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 1150,
+    "y": 100
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 600,
+    "y": -560
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -600,
+    "y": -560
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1150,
+    "y": 100
+   }
+  ],
+  "edges": [
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 7
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 5
+   },
+   {
+    "id": "TF",
+    "u": "T",
+    "v": "F",
+    "w": 12
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 8
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 6
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 9
+   },
+   {
+    "id": "CO",
+    "u": "C",
+    "v": "O",
+    "w": 14
+   },
+   {
+    "id": "CM",
+    "u": "C",
+    "v": "M",
+    "w": 11
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 4
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 10
+   },
+   {
+    "id": "SM",
+    "u": "S",
+    "v": "M",
+    "w": 13
+   },
+   {
+    "id": "FO",
+    "u": "F",
+    "v": "O",
+    "w": 15
+   },
+   {
+    "id": "FM",
+    "u": "F",
+    "v": "M",
+    "w": 16
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 2
+   }
+  ]
+ },
+ "runway": {
+  "title": "Traversée des pistes plus chère",
+  "note": "Le câble sous les pistes, C–R, coûte 20 au lieu de 12.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -420,
+    "y": 200
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 120,
+    "y": -50
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 60,
+    "y": 560
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -700,
+    "y": 850
+   },
+   {
+    "id": "R",
+    "label": "Centre radar",
+    "x": 300,
+    "y": -640
+   },
+   {
+    "id": "D",
+    "label": "Centre de données",
+    "x": 1080,
+    "y": 820
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 700,
+    "y": 300
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1100,
+    "y": 250
+   }
+  ],
+  "edges": [
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 11
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "OD",
+    "u": "O",
+    "v": "D",
+    "w": 14
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 4
+   },
+   {
+    "id": "RM",
+    "u": "R",
+    "v": "M",
+    "w": 15
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 2
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 9
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "CR",
+    "u": "C",
+    "v": "R",
+    "w": 20
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 8
+   },
+   {
+    "id": "FD",
+    "u": "F",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 10
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 7
+   },
+   {
+    "id": "RF",
+    "u": "R",
+    "v": "F",
+    "w": 13
+   }
+  ],
+  "of": "airport",
+  "changed": [
+   "CR"
+  ]
+ },
+ "trench": {
+  "title": "Tranchée partagée",
+  "note": "Une tranchée existe déjà entre le terminal et la tour, donc T–C coûte 1 au lieu de 4.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -420,
+    "y": 200
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 120,
+    "y": -50
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 60,
+    "y": 560
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -700,
+    "y": 850
+   },
+   {
+    "id": "R",
+    "label": "Centre radar",
+    "x": 300,
+    "y": -640
+   },
+   {
+    "id": "D",
+    "label": "Centre de données",
+    "x": 1080,
+    "y": 820
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 700,
+    "y": 300
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1100,
+    "y": 250
+   }
+  ],
+  "edges": [
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 11
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "OD",
+    "u": "O",
+    "v": "D",
+    "w": 14
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 1
+   },
+   {
+    "id": "RM",
+    "u": "R",
+    "v": "M",
+    "w": 15
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 2
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 9
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "CR",
+    "u": "C",
+    "v": "R",
+    "w": 12
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 8
+   },
+   {
+    "id": "FD",
+    "u": "F",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 10
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 7
+   },
+   {
+    "id": "RF",
+    "u": "R",
+    "v": "F",
+    "w": 13
+   }
+  ],
+  "of": "airport",
+  "changed": [
+   "TC"
+  ]
+ },
+ "detour": {
+  "title": "Passage bloqué",
+  "note": "Un passage bloqué fait monter le coût de S–F de 9 à 16.",
+  "vertices": [
+   {
+    "id": "T",
+    "label": "Terminal principal",
+    "x": -420,
+    "y": 200
+   },
+   {
+    "id": "C",
+    "label": "Tour de contrôle",
+    "x": 120,
+    "y": -50
+   },
+   {
+    "id": "S",
+    "label": "Services de secours",
+    "x": 60,
+    "y": 560
+   },
+   {
+    "id": "O",
+    "label": "Centre des opérations",
+    "x": -700,
+    "y": 850
+   },
+   {
+    "id": "R",
+    "label": "Centre radar",
+    "x": 300,
+    "y": -640
+   },
+   {
+    "id": "D",
+    "label": "Centre de données",
+    "x": 1080,
+    "y": 820
+   },
+   {
+    "id": "F",
+    "label": "Terminal de fret",
+    "x": 700,
+    "y": 300
+   },
+   {
+    "id": "M",
+    "label": "Maintenance",
+    "x": -1100,
+    "y": 250
+   }
+  ],
+  "edges": [
+   {
+    "id": "CF",
+    "u": "C",
+    "v": "F",
+    "w": 11
+   },
+   {
+    "id": "TS",
+    "u": "T",
+    "v": "S",
+    "w": 3
+   },
+   {
+    "id": "OD",
+    "u": "O",
+    "v": "D",
+    "w": 14
+   },
+   {
+    "id": "TC",
+    "u": "T",
+    "v": "C",
+    "w": 4
+   },
+   {
+    "id": "RM",
+    "u": "R",
+    "v": "M",
+    "w": 15
+   },
+   {
+    "id": "CS",
+    "u": "C",
+    "v": "S",
+    "w": 2
+   },
+   {
+    "id": "SF",
+    "u": "S",
+    "v": "F",
+    "w": 16
+   },
+   {
+    "id": "TO",
+    "u": "T",
+    "v": "O",
+    "w": 6
+   },
+   {
+    "id": "CR",
+    "u": "C",
+    "v": "R",
+    "w": 12
+   },
+   {
+    "id": "OM",
+    "u": "O",
+    "v": "M",
+    "w": 8
+   },
+   {
+    "id": "FD",
+    "u": "F",
+    "v": "D",
+    "w": 5
+   },
+   {
+    "id": "TM",
+    "u": "T",
+    "v": "M",
+    "w": 10
+   },
+   {
+    "id": "SO",
+    "u": "S",
+    "v": "O",
+    "w": 7
+   },
+   {
+    "id": "RF",
+    "u": "R",
+    "v": "F",
+    "w": 13
+   }
+  ],
+  "of": "airport",
+  "changed": [
+   "SF"
+  ]
+ }
+}
