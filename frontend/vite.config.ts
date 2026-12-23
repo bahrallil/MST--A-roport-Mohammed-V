@@ -7,6 +7,10 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
+<<<<<<< HEAD
   build: { outDir: '../web', emptyOutDir: true, chunkSizeWarningLimit: 1200 },
+=======
+  build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1200 },
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
   server: { proxy: { '/api': 'http://localhost:8000' } },
 })

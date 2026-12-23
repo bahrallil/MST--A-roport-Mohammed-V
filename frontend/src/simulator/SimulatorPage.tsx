@@ -14,7 +14,11 @@ import { DocDrawer, QuickNote } from './Docs'
 import { Narration, Transport } from './Transport'
 import { Variables } from './Variables'
 
+<<<<<<< HEAD
 const INPUTS: Record<AlgorithmId, string[]> = { prim: ['dep', 'n'], kruskal: ['vertices', 'edges'] }
+=======
+const INPUTS: Record<AlgorithmId, string[]> = { prim: ['graph', 'start'], kruskal: ['vertices', 'edges'] }
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
 
 export function SimulatorPage() {
   const sim = useApp((s) => s.sim)

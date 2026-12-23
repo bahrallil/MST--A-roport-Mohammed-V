@@ -2,3 +2,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 frontend/node_modules/
+<<<<<<< HEAD
+=======
+frontend/dist/
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5

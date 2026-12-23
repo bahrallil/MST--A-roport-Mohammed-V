@@ -52,6 +52,7 @@ def test_matches_networkx_and_plain_run(algorithm):
         start = data["vertices"][0]["id"]
         trace = runner.run(algorithm, data, start)
         graph, best = reference(data)
+<<<<<<< HEAD
         returned = plain(algorithm, data, start)
         if algorithm == "prim":
             assert trace["returned"] == returned, "watching the code must not change its result"
@@ -61,6 +62,9 @@ def test_matches_networkx_and_plain_run(algorithm):
             assert len(edges) == len(returned) - 1
         else:
             edges, total = returned
+=======
+        edges, total = plain(algorithm, data, start)
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
         assert trace["result"]["total"] == total, "watching the code must not change its result"
         assert len(trace["result"]["tree"]) == len(edges)
         if nx.is_connected(graph):
@@ -133,12 +137,20 @@ def test_variables_and_picture_describe_the_same_moment(algorithm):
         for step, stack in rebuild(runner.run(algorithm, data)["steps"]):
             state.update(step.get("g", {}))
             mst = stack[0].get("mst", [])
+<<<<<<< HEAD
             if algorithm == "kruskal":
                 assert state["tree"] == [graph.edge_id(*e["$t"][:2]) for e in mst]
             if "total_cost" in stack[0]:
                 assert state["total"] == stack[0]["total_cost"]
             if algorithm == "prim":
                 assert state["visited"] == stack[0].get("v", [])
+=======
+            assert state["tree"] == [graph.edge_id(*e["$t"][:2]) for e in mst]
+            if "total_cost" in stack[0]:
+                assert state["total"] == stack[0]["total_cost"]
+            if algorithm == "prim":
+                assert state["visited"] == stack[0].get("visited", [])
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
 
 
 def test_airport_example():
@@ -155,12 +167,43 @@ def test_airport_example():
 
 def test_other_files_still_run():
     """A file without written notes gets generic sentences instead of wrong ones."""
+<<<<<<< HEAD
     source = runner.read_source("prim").replace("minimum", "smallest")
     trace = runner.run("prim", PRESETS["airport"], "T", source)
     assert len(trace["returned"]) == 8
     assert all(s["s"] for s in trace["steps"])
 
 
+=======
+    source = runner.read_source("prim").replace("min_weight", "smallest").replace("FICHIER PROVISOIRE", "")
+    trace = runner.run("prim", PRESETS["airport"], "T", source)
+    assert trace["result"]["total"] == 45
+    assert all(s["s"] for s in trace["steps"])
+
+
+HEAP_PRIM = """
+import heapq
+
+def prim(graph, start):
+    visited = {start}
+    mst = []
+    total_cost = 0
+    queue = [(w, start, v) for v, w in graph[start]]
+    heapq.heapify(queue)
+    while queue:
+        weight, u, v = heapq.heappop(queue)
+        if v in visited:
+            continue
+        visited.add(v)
+        mst.append((u, v, weight))
+        total_cost += weight
+        for nxt, w in graph[v]:
+            if nxt not in visited:
+                heapq.heappush(queue, (w, v, nxt))
+    return mst, total_cost
+"""
+
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
 CLASS_KRUSKAL = """
 class UnionFind:
     def __init__(self, vertices):
@@ -199,8 +242,16 @@ class Network:
 
 
 def test_other_designs_need_only_an_adapter(monkeypatch):
+<<<<<<< HEAD
     """Classes instead of functions."""
     airport = PRESETS["airport"]
+=======
+    """A heap instead of a scan, and classes instead of functions."""
+    airport = PRESETS["airport"]
+    trace = runner.run("prim", airport, "T", HEAP_PRIM)
+    assert trace["result"]["total"] == 45 and trace["result"]["spanning"]
+
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
     class Classes(ADAPTERS["kruskal"]):
         NAMES = {"tree": "result", "total": "cost", "u": "u", "v": "v", "parent": "uf.parent"}
 

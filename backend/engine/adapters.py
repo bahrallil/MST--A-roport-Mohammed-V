@@ -48,12 +48,16 @@ class Adapter:
 
 
 class Prim(Adapter):
+<<<<<<< HEAD
     """prim(g, dep, n) returns only vertices, so the tree and its cost are deduced here."""
 
+=======
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
     file = "prim.py"
     entry = "prim"
     title = "Prim"
     needs_start = True
+<<<<<<< HEAD
     NAMES = {"visited": "v", "new": "sommet", "best": "minimum", "index": "i"}
 
     def __init__(self, graph, start):
@@ -88,13 +92,42 @@ class Prim(Adapter):
         new, best = look(here, n["new"]), None
         if new is not None and new not in visited:
             best = self.link(new, visited)[1]
+=======
+    NAMES = {"visited": "visited", "tree": "mst", "best": "min_edge", "total": "total_cost", "u": "u", "v": "v"}
+
+    def __init__(self, graph, start):
+        super().__init__(graph, start)
+        self.joined = []  # visited vertices in the order in which they joined, also if the file uses a set
+
+    def args(self, weight):
+        return self.graph.adjacency(weight), self.start
+
+    def observe(self, record, frames):
+        g, n, here = self.graph, self.NAMES, frames[0][1]
+        found = list(look(here, n["visited"]) or [])
+        self.joined = [v for v in self.joined if v in found] + sorted(v for v in found if v not in self.joined)
+        visited = list(self.joined)
+        tree = [e for e in map(self.pair, look(here, n["tree"]) or []) if e]
+        looking = None
+        if [l["kind"] for l in record["loops"]].count("for") >= 2 and record.get("loop") != "end":
+            looking = self.edge_at(here)
+        best = self.pair(look(here, n["best"]))
+        cond = record.get("cond")
+        if looking and cond and cond["parts"][0]["value"] is False and looking not in tree and looking not in self.rejected:
+            self.rejected.append(looking)
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
         if record["phase"] == "return" and len(frames) == 1:
             self.finished = True
         inside = set(visited)
         frontier = [] if self.finished else [
             g.edge_id(u, v) for u, v, _ in g.edges if (u in inside) != (v in inside)]
+<<<<<<< HEAD
         return {"visited": visited, "tree": list(self.tree), "look": looking, "best": best,
                 "rejected": list(self.rejected), "frontier": frontier, "total": self.total}
+=======
+        return {"visited": visited, "tree": tree, "look": looking, "best": None if best in tree else best,
+                "rejected": list(self.rejected), "frontier": frontier, "total": look(here, n["total"]) or 0}
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
 
 
 class Kruskal(Adapter):

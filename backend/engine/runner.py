@@ -243,7 +243,11 @@ def run(algorithm, data, start=None, source=None):
         counts["conditions"] += 1 if "cond" in record and record["phase"] != "call" else 0
         if record.get("loop") == "next":
             kinds = [l["kind"] for l in record["loops"]]
+<<<<<<< HEAD
             if kinds[-1] == "for":
+=======
+            if kinds[-1] == "for" and (kinds.count("for") == 2 or algorithm == "kruskal"):
+>>>>>>> 0f4734fcef84a25f519a4869ca86900340b9cde5
                 counts["edges"] += 1
             if kinds == ["while"]:
                 counts["rounds"] += 1
