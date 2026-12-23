@@ -1,0 +1,28 @@
+export interface Question { ask: string; options: string[]; right: number; because: string; lesson: string }
+
+export const QUESTIONS: Question[] = [
+  { ask: 'Le graphe de l’aéroport a 8 sommets et 14 arêtes. Combien d’arêtes a chacun de ses arbres couvrants ?', options: ['8', '7', '14', 'Cela dépend de l’arbre'], right: 1,
+    because: 'Un arbre à n sommets a toujours n − 1 arêtes. Avec moins d’arêtes, il ne serait pas connexe. Avec plus, il contiendrait un cycle.', lesson: 'tree' },
+  { ask: 'Tous les coûts sont différents. Quelle arête d’un cycle ne peut jamais appartenir à un arbre couvrant de poids minimal ?', options: ['La moins chère', 'Celle qui a été ajoutée en dernier', 'La plus chère', 'N’importe quelle arête d’un cycle peut lui appartenir'], right: 2,
+    because: 'Si un arbre couvrant la contenait, on pourrait la remplacer par une autre arête du cycle et obtenir un arbre moins cher. C’est la propriété du cycle.', lesson: 'cycle' },
+  { ask: 'Prim a relié T et S jusqu’ici. Parmi quelles arêtes choisit-il la suivante ?', options: ['Les arêtes dont exactement une extrémité est dans {T, S}', 'Toutes les arêtes qui ne sont pas encore dans l’arbre', 'Seulement les arêtes qui touchent S', 'Les arêtes dont au moins une extrémité est dans {T, S}'], right: 0,
+    because: 'Une arête dont les deux extrémités sont dans l’arbre créerait un cycle. Une arête sans extrémité dans l’arbre n’est pas encore accessible.', lesson: 'prim' },
+  { ask: 'Kruskal examine l’arête T–C. find(T) et find(C) renvoient la même racine. Que se passe-t-il ?', options: ['L’arête est retenue, car ses deux extrémités sont connues', 'Les deux composantes fusionnent', 'L’algorithme s’arrête', 'L’arête est rejetée, car elle créerait un cycle'], right: 3,
+    because: 'La même racine signifie la même composante. Les sommets T et C sont donc déjà reliés par d’autres arêtes.', lesson: 'union-find' },
+  { ask: 'Deux algorithmes corrects renvoient des arbres couvrants de poids minimal différents pour le même graphe. Que peut-on en déduire ?', options: ['Au moins deux arêtes ont le même coût', 'L’un des deux contient une erreur', 'Le graphe n’est pas connexe', 'Les deux arbres ont des coûts totaux différents'], right: 0,
+    because: 'Si tous les coûts sont différents, il existe un seul arbre couvrant de poids minimal. Des coûts égaux peuvent en permettre plusieurs, et tous ont alors le même total.', lesson: 'minimum' },
+  { ask: 'Le graphe est formé de deux parties séparées. Que renvoie Kruskal ?', options: ['Rien, car il ne s’arrête jamais', 'Un arbre de poids minimal pour chaque partie', 'Seulement la partie du premier sommet', 'Un arbre couvrant avec une arête de plus'], right: 1,
+    because: 'Il n’a plus d’arêtes à examiner avant d’en avoir retenu n − 1. Il a alors construit une forêt couvrante de poids minimal.', lesson: 'connected' },
+  { ask: 'Quelle partie de Kruskal prend le plus de temps sur un grand graphe ?', options: ['Les opérations d’Union-Find', 'L’ajout des arêtes au résultat', 'Le tri des arêtes', 'Le choix du premier sommet'], right: 2,
+    because: 'Le tri coûte O(E log E). Ensemble, les opérations find et union sont presque linéaires en E. Kruskal n’a pas de premier sommet.', lesson: 'complexity' },
+  { ask: 'Chaque câble coûte maintenant 10 unités de plus. L’arbre couvrant de poids minimal change-t-il ?', options: ['Oui, toujours', 'Seulement s’il y a plus de 10 arêtes', 'Cela dépend du sommet de départ', 'Non, les mêmes arêtes restent le meilleur choix'], right: 3,
+    because: 'Tous les arbres couvrants ont le même nombre d’arêtes, n − 1. Tous les totaux augmentent donc du même montant, et leur ordre ne change pas.', lesson: 'spanning' },
+  { ask: 'La chaîne la moins chère entre deux installations fait-elle toujours partie de l’arbre couvrant de poids minimal ?', options: ['Oui, c’est sa définition', 'Non, il minimise le coût total, pas le coût de chaque chaîne', 'Oui, si tous les coûts sont différents', 'Seulement entre voisins'], right: 1,
+    because: 'Dans le graphe de l’aéroport, le câble direct T–C coûte 4, mais l’arbre relie T et C en passant par S, pour 3 + 2 = 5. Chercher la chaîne la moins chère est un autre problème, celui du plus court chemin, que résout par exemple l’algorithme de Dijkstra.', lesson: 'minimum' },
+  { ask: 'Un câble d’un arbre couvrant de poids minimal tombe en panne. Que devient le réseau ?', options: ['Il est coupé en deux parties', 'Rien ne change, l’arbre a une chaîne de secours', 'Une seule installation est touchée, quel que soit le câble', 'Le coût total double'], right: 0,
+    because: 'Dans un arbre, il existe exactement une chaîne entre deux sommets quelconques. C’est pourquoi on ajoute des câbles redondants à un vrai réseau.', lesson: 'limits' },
+  { ask: 'Presque toutes les paires de sommets sont reliées. Quelle méthode est le meilleur choix ?', options: ['Kruskal, car le tri est rapide', 'Essayer tous les arbres couvrants', 'Prim avec un tableau, en O(V²)', 'Cela ne change rien'], right: 2,
+    because: 'Quand E est proche de V², le tri coûte environ V² log V. Prim avec un tableau se contente de V².', lesson: 'complexity' },
+  { ask: 'Que fait la compression de chemin dans Union-Find ?', options: ['Elle supprime l’arête la plus longue', 'Elle trie les sommets d’une composante', 'Elle fusionne deux composantes', 'Elle rattache des sommets directement à la racine, ce qui raccourcit les recherches suivantes'], right: 3,
+    because: 'Après une recherche, les sommets rencontrés pointent directement vers la racine. Les composantes restent les mêmes, mais les arbres de pointeurs s’aplatissent.', lesson: 'union-find' },
+]
